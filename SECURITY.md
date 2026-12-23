@@ -15,6 +15,15 @@ Please include:
 - Potential impact
 - Any suggested mitigation
 
+```mermaid
+flowchart LR
+    A[Discover issue] --> B[Do not disclose publicly]
+    B --> C[Use private vulnerability reporting]
+    C --> D[Maintainer triage]
+    D --> E[Patch and focused tests]
+    E --> F[Responsible disclosure]
+```
+
 ## Security notes
 
 - Never commit `.env`, credentials, WhatsApp tokens, or SQLite databases.
@@ -23,3 +32,4 @@ Please include:
   PaaS providers.
 - Validate webhook signatures before processing WhatsApp events.
 - Send template follow-ups only to opted-in leads.
+- Protect deployed SQLite data and credentials.

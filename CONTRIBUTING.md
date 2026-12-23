@@ -2,6 +2,18 @@
 
 Thank you for contributing to VartaLang CRM.
 
+Please keep contributions small, documented, and consent-safe.
+
+```mermaid
+flowchart LR
+    A[Fork or branch] --> B[Make focused change]
+    B --> C[Add or update tests]
+    C --> D[Run local validation]
+    D --> E[Open pull request]
+    E --> F[CI and maintainer review]
+    F --> G[Merge]
+```
+
 ## Development setup
 
 This project has no third-party Python dependencies.
@@ -36,3 +48,15 @@ For deployment changes, also validate the Docker build:
 ```bash
 docker build -t vl-crm .
 ```
+
+## Pull request guidelines
+
+- Explain the real-world problem and the proposed behavior.
+- Preserve SQLite compatibility and the no-third-party-dependency design.
+- Add tests for authentication, consent, deduplication, data normalization,
+  webhook handling, or CLI behavior when relevant.
+- Do not include `.env`, SQLite database files, WhatsApp tokens, or personal
+  lead data.
+- Do not broaden website scraping beyond role-based corporate inboxes.
+- Update [README.md](README.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+  for user-facing or architectural changes.
